@@ -140,7 +140,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # ratchet:actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # ratchet:jdx/mise-action@v5
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # ratchet:jdx/mise-action@v5
         with:
           experimental: true
           env: ${{ inputs.mise-env }}
@@ -184,7 +184,7 @@ jobs:
           key: ${{ runner.os }}-npm-${{ hashFiles('**/package-lock.json') }}
           restore-keys: |
             ${{ runner.os }}-npm-
-      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # ratchet:jdx/mise-action@v5
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # ratchet:jdx/mise-action@v5
         with:
           experimental: true
           env: ${{ inputs.mise-env }}
@@ -233,7 +233,7 @@ jobs:
           key: ${{ runner.os }}-npm-${{ hashFiles('**/package-lock.json') }}
           restore-keys: |
             ${{ runner.os }}-npm-
-      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # ratchet:jdx/mise-action@v5
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # ratchet:jdx/mise-action@v5
         with:
           experimental: true
           env: ${{ inputs.mise-env }}
@@ -283,7 +283,7 @@ jobs:
           key: ${{ runner.os }}-npm-${{ hashFiles('**/package-lock.json') }}
           restore-keys: |
             ${{ runner.os }}-npm-
-      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # ratchet:jdx/mise-action@v5
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # ratchet:jdx/mise-action@v5
         with:
           experimental: true
           env: ${{ inputs.mise-env }}
@@ -363,7 +363,7 @@ jobs:
         run: |
           VARS_PATH="${NAIS_VARS_PATTERN//\{cluster\}/$CLUSTER}"
           echo "path=$VARS_PATH" >> $GITHUB_OUTPUT
-      - uses: nais/deploy/actions/deploy@30ed20fc7021e78d03ca9544b0c561d37f826296 # ratchet:nais/deploy/actions/deploy@v3
+      - uses: nais/deploy/actions/deploy@427e29c94d911626a023a76f402f6dcae1f840b7 # ratchet:nais/deploy/actions/deploy@v3
         env:
           CLUSTER: ${{ matrix.cluster }}
           TEAM: ${{ inputs.nais-team }}
@@ -381,7 +381,7 @@ jobs:
     needs: [meta, docker]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # ratchet:actions/checkout@v7
-      - uses: nais/deploy/actions/deploy@30ed20fc7021e78d03ca9544b0c561d37f826296 # ratchet:nais/deploy/actions/deploy@v3
+      - uses: nais/deploy/actions/deploy@427e29c94d911626a023a76f402f6dcae1f840b7 # ratchet:nais/deploy/actions/deploy@v3
         env:
           CLUSTER: dev-gcp
           TEAM: ${{ inputs.nais-team }}
